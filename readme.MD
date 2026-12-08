@@ -1,6 +1,10 @@
 Only readme is AI generated.
 # 🧾 Discounted Price Calculator
 
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+
+**Stack:** Java 23 · Maven · JUnit
+
 This project calculates the **minimum total payment** for a list of product prices, each associated with one or more tags, by applying a set of available discounts.
 
 ## 📦 Input Format
@@ -41,6 +45,21 @@ This solution is inspired by the **MapReduce** paradigm:
 
 The final result is the **lowest total cost** achievable after applying the best combination of discounts to each product.
 
+## Example
+
+From `MinimumPaymentTest`:
+
+```java
+List<List<String>> prices = List.of(
+    List.of("20", "SUMMER", "BFRIDAY"),
+    List.of("10", "SUMMER"));
+List<List<String>> discounts = List.of(
+    List.of("SUMMER", "1", "15"),    // type 1: final price 15
+    List.of("BFRIDAY", "1", "5"));   // type 1: final price 5
+
+MinimumPayment.calculate(prices, discounts);  // 15 = 5 (BFRIDAY) + 10 (no discount beats 10)
+```
+
 Usage:
 ```
 mvnd test
@@ -68,3 +87,7 @@ Might need to change to manually add the java version:
 ```
 
 Use sdkman to use a mvn version (or mvnd) and java version. Zulu has good performance.
+
+## License
+
+The code in this repository is licensed under [GPL-3.0](LICENSE).
